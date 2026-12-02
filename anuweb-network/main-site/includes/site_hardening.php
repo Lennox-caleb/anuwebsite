@@ -22,6 +22,28 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 }
 
+if (!function_exists('anu_fix_alts')) {
+    /** Output filter: any <img> with no alt attribute gets a sensible one (never overwrites an alt an editor wrote). */
+    function anu_fix_alts(string $html): string
+    {
+        $ctx = '';
+        if (preg_match('~<h1\b[^>]*>(.*?)</h1>~is', $html, $m)) $ctx = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
+        if ($ctx === '' && preg_match('~<title>(.*?)</title>~is', $html, $m)) $ctx = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
+        $site = 'Africa Nazarene University';
+        return preg_replace_callback('~<img\b[^>]*>~i', function ($m) use ($ctx, $site) {
+            $tag = $m[0];
+            if (preg_match('~\balt\s*=~i', $tag)) return $tag;
+            if (preg_match('~(role\s*=\s*["\']presentation|aria-hidden\s*=\s*["\']true)~i', $tag)) return substr($tag, 0, 4) . ' alt=""' . substr($tag, 4);
+            $src = preg_match('~\bsrc\s*=\s*["\']([^"\']*)["\']~i', $tag, $s) ? $s[1] : '';
+            $name = pathinfo((string)parse_url($src, PHP_URL_PATH), PATHINFO_FILENAME);
+            $name = trim(preg_replace('~[\s_\-]+~', ' ', preg_replace('~[0-9a-f]{8,}|\d{5,}~i', '', $name)));
+            if (stripos($name, 'logo') !== false) $alt = (stripos($name, 'anu') !== false || strtolower($name) === 'logo') ? $site . ' logo' : ucfirst($name);
+            elseif (preg_match_all('~[a-z]{3,}~i', $name) >= 2) $alt = ucfirst($name);
+            else $alt = $ctx !== '' ? $ctx : $site;
+            return substr($tag, 0, 4) . ' alt="' . htmlspecialchars($alt, ENT_QUOTES, 'UTF-8') . '"' . substr($tag, 4);
+        }, $html) ?? $html;
+    }
+}
 if (!function_exists('anu_lazy_images')) {
     /** Output filter: lazy-load every <img> except the first 3 (logo / above-the-fold) and hero images. */
     function anu_lazy_images(string $html): string
@@ -42,7 +64,7 @@ if (PHP_SAPI !== 'cli' && strpos($_SERVER['SCRIPT_NAME'] ?? '', '/admin/') === f
         foreach (headers_list() as $h) {
             if (stripos($h, 'content-type:') === 0 && stripos($h, 'text/html') === false) return $buf;
         }
-        return stripos($buf, '<html') === false ? $buf : anu_lazy_images($buf);
+        return stripos($buf, '<html') === false ? $buf : anu_lazy_images(anu_fix_alts($buf));
     });
 }
 

@@ -6,7 +6,7 @@ function anu_seo_title(string $page): string
 {
     $site = (string)setting('site_name');
     $page = trim($page);
-    if ($page === '') return $site;
+    if ($page === '' || strcasecmp($page, $site) === 0) return $site . ' | Christian University, Nairobi';
     $full = $page . ' | ' . $site;
     if (mb_strlen($full) <= 62) return $full;
     if (mb_strlen($page) <= 62) return $page;

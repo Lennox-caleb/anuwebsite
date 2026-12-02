@@ -17,7 +17,8 @@ if (!$programme) {
     exit;
 }
 $pageTitle = $programme['title'];
-$pageDescription = $programme['overview'] ? excerpt($programme['overview'], 160) : ($programme['title'] . ' at Africa Nazarene University.');
+$pageDescription = ($programme['overview'] && stripos($programme['overview'], 'to be added') === false) ? excerpt($programme['overview'], 160)
+    : ($programme['title'] . ' — ' . (($programme['level'] ?? '') ?: 'programme') . ' programme' . (!empty($programme['school_name']) ? ' offered by the ' . $programme['school_name'] : '') . ' at Africa Nazarene University, Nairobi, Kenya. Apply online.'); // anu-v75
 
 // Defensive defaults in case fee_structure_file hasn't been added yet on
 // this server (i.e. database/schema_phase22.sql hasn't been run there).
@@ -69,6 +70,28 @@ require __DIR__ . '/includes/header.php';
           <p class="text-muted">Full programme overview coming soon.</p>
         <?php endif; ?>
 
+        <?php /* anu-v75: programme summary, how to apply and related programmes (facts from the database) */
+        $__lvl = (string)($programme['level'] ?? ''); $__sch = (string)($programme['school_name'] ?? '');
+        $__dur = (string)($programme['duration'] ?? ''); $__int = (string)($programme['intake'] ?? ''); $__mode = (string)($programme['mode'] ?? '');
+        $__related = [];
+        try { $__rel = db()->prepare('SELECT title, slug FROM programmes WHERE school_id = ? AND id <> ? AND is_published = 1 ORDER BY (level = ?) DESC, title LIMIT 6');
+              $__rel->execute([$programme['school_id'] ?? 0, $programme['id'], $__lvl]); $__related = $__rel->fetchAll(); } catch (Throwable $e) {} ?>
+        <div class="program-section">
+          <h2 class="program-section-heading"><i class="bi bi-info-circle"></i> Programme at a glance</h2>
+          <p>The <?= h($programme['title']) ?> is <?= $__lvl !== '' ? (preg_match('/^[aeiou]/i', $__lvl) ? 'an ' : 'a ') . h(strtolower($__lvl)) . ' ' : 'a ' ?>programme<?= $__sch !== '' ? ' offered by the ' . h($__sch) : '' ?> at Africa Nazarene University, a chartered Christian university in Nairobi, Kenya.
+            It is studied <?= $__mode === 'Online' ? 'online through ANU Online' : 'on campus' ?><?= $__dur !== '' ? ' over ' . h($__dur) : '' ?><?= $__int !== '' ? ', with intakes in ' . h($__int) : '' ?>.</p>
+          <h3 class="h6 fw-bold mt-3">How to apply</h3>
+          <ol>
+            <li>Read the admission requirements for this programme and the <a href="<?= BASE_URL ?>/admissions-requirements">general admission requirements</a>.</li>
+            <li>Submit your application online with the Apply Now button, following the <a href="<?= BASE_URL ?>/admissions-how-to-apply">how to apply</a> steps.</li>
+            <li>Pay the application fee using one of the <a href="<?= BASE_URL ?>/admissions-tuition-payment">payment options</a>, and see <a href="<?= BASE_URL ?>/financial-aid">financial aid</a> if you need support.</li>
+            <li>Have a question? <a href="<?= BASE_URL ?>/admissions-enquiries">Ask the Admissions office</a>.</li>
+          </ol>
+          <?php if ($__related): ?>
+            <h3 class="h6 fw-bold mt-3">Related programmes<?= $__sch !== '' ? ' in the ' . h($__sch) : '' ?></h3>
+            <ul class="mb-0"><?php foreach ($__related as $__r): ?><li><a href="<?= BASE_URL ?>/program-single?slug=<?= h($__r['slug']) ?>"><?= h($__r['title']) ?></a></li><?php endforeach; ?></ul>
+          <?php endif; ?>
+        </div>
         <?php if ($programme['requirements']): ?>
           <div class="program-section">
             <h2 class="program-section-heading"><i class="bi bi-check2-square"></i> Admission Requirements</h2>

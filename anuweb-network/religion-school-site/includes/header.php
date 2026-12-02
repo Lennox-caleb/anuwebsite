@@ -23,13 +23,13 @@ foreach ($__navProgStmt->fetchAll() as $__p) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<?php $__seoP = isset($pageTitle) ? (string)$pageTitle : ''; $__seoU = 'School of Religion & Christian Ministry'; $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU . ' | Africa Nazarene University'; if (mb_strlen($__seoT) > 62) $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU; if (mb_strlen($__seoT) > 62) $__seoT = mb_substr($__seoT, 0, 59) . '…'; ?><title><?= h($__seoT) ?></title>
+<?php $__seoP = isset($pageTitle) ? (string)$pageTitle : ''; $__seoU = 'School of Religion & Christian Ministry'; if (strcasecmp(trim($__seoP), 'School of Religion & Christian Ministry') === 0) $__seoP = ''; $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU . ' | Africa Nazarene University'; if (mb_strlen($__seoT) > 62) $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU; if (mb_strlen($__seoT) > 62) $__seoT = mb_substr($__seoT, 0, 59) . '…'; ?><title><?= h($__seoT) ?></title>
 <link href="<?= asset_v(BASE_URL, 'assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= asset_v(BASE_URL, 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css') ?>">
 <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/images/anu-logo.png">
-<?php $__seoD = (isset($pageTitle) ? $pageTitle . ' — ' : '') . 'School of Religion & Christian Ministry, Africa Nazarene University, Nairobi, Kenya. Programmes, departments, faculty and news.'; if (mb_strlen($__seoD) > 158) $__seoD = mb_substr($__seoD, 0, 155) . '…'; ?><meta name="description" content="<?= h($__seoD) ?>">
-<?= function_exists('anu_seo_tags') ? anu_seo_tags((isset($pageTitle) ? $pageTitle . ' | ' : '') . 'Africa Nazarene University', $__seoD ?? '', '') : '' ?>
+<?php $__seoD = ((isset($pageTitle) && strcasecmp(trim($pageTitle), 'School of Religion & Christian Ministry') !== 0) ? $pageTitle . ' — ' : '') . 'School of Religion & Christian Ministry, Africa Nazarene University, Nairobi, Kenya. Programmes, departments, faculty and news.'; if (mb_strlen($__seoD) > 158) $__seoD = mb_substr($__seoD, 0, 155) . '…'; ?><meta name="description" content="<?= h($__seoD) ?>">
+<?= function_exists('anu_seo_tags') ? anu_seo_tags($__seoT ?? ((isset($pageTitle) ? $pageTitle . ' | ' : '') . 'Africa Nazarene University'), $__seoD ?? '', '') : '' ?>
 <link rel="stylesheet" href="<?= asset_v(BASE_URL, 'assets/css/style.css') ?>">
 <link rel="stylesheet" href="<?= asset_v(MAIN_SITE_URL, 'assets/css/hero-fullscreen.css', main_site_fs_root()) ?>">
 <script src="<?= asset_v(MAIN_SITE_URL, 'assets/js/hero-fullscreen.js', main_site_fs_root()) ?>" defer></script>

@@ -1,0 +1,18 @@
+
+SEO AUDIT  http://172.17.14.215:8000/anuweb-network/main-site/
+Health score: 99/100   Pages checked: 103   Pages with issues: 4
+
+ISSUES (pages affected / who fixes it)
+  thin content               4   Content team
+
+FIX FIRST (highest priority)
+  [12] /anuweb-network/main-site/schools
+      - thin content (141 words (aim for 150+))
+  [9] /anuweb-network/student-life-site/
+      - thin content (103 words (aim for 150+))
+  [9] /anuweb-network/main-site/core-values
+      - thin content (101 words (aim for 150+))
+  [8] /anuweb-network/main-site/news-single?slug=anu-alumni-discount-application-form
+      - thin content (79 words (aim for 150+))
+
+Report saved in /var/www/html/anuweb-network/main-site/admin/seo-data/main-site (report.json, seo-report.csv)

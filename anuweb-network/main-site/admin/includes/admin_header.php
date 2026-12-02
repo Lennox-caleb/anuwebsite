@@ -148,6 +148,7 @@ $current = basename($_SERVER['PHP_SELF']);
         <a href="<?= BASE_URL ?>/admin/partners.php" class="<?= $current==='partners.php'?'active':'' ?>"><i class="bi bi-handshake me-2"></i>Partners</a>
         <a href="<?= BASE_URL ?>/admin/resources.php" class="<?= $current==='resources.php'?'active':'' ?>"><i class="bi bi-folder2-open me-2"></i>Resources Library</a>
         <a href="<?= BASE_URL ?>/admin/announcements.php" class="<?= $current==='announcements.php'?'active':'' ?>"><i class="bi bi-megaphone me-2"></i>Popup Announcements</a>
+        <a href="<?= BASE_URL ?>/admin/seo_report.php" class="<?= $current==='seo_report.php'?'active':'' ?>"><i class="bi bi-graph-up-arrow me-2"></i>SEO Report</a>
         <a href="<?= BASE_URL ?>/admin/campus_tour.php" class="<?= $current==='campus_tour.php'?'active':'' ?>"><i class="bi bi-camera-video me-2"></i>Campus Tour</a>
         <a href="<?= BASE_URL ?>/admin/messages.php" class="<?= $current==='messages.php'?'active':'' ?>"><i class="bi bi-envelope me-2"></i>Messages</a>
         <a href="<?= BASE_URL ?>/admin/newsletters.php" class="<?= in_array($current, ['newsletters.php','newsletter_form.php','newsletter_send.php'], true) ? 'active' : '' ?>"><i class="bi bi-send me-2"></i>Newsletters</a>
