@@ -52,6 +52,8 @@ foreach ($__navProgStmt->fetchAll() as $__p) {
       <a target="_blank" rel="noopener" href="<?= h(main_setting('enaz_url')) ?>" target="_blank" rel="noopener">eNaz Portal</a>
       &nbsp;|&nbsp;
       <a target="_blank" rel="noopener" href="<?= h(main_setting('student_portal_url')) ?>">Student Portal</a>
+      &nbsp;|&nbsp;
+      <a href="https://tms.anu.ac.ke/" target="_blank" rel="noopener">TMS</a>
     </div>
   </div>
 </div>
@@ -91,6 +93,7 @@ foreach ($__navProgStmt->fetchAll() as $__p) {
         <a target="_blank" rel="noopener" class="btn btn-biz-cta mobile-nav-apply" href="<?= h(main_setting('apply_url')) ?>">Apply Now</a>
         <div class="mobile-nav-quicklinks">
           <a href="<?= h(main_setting('student_portal_url')) ?>" target="_blank" rel="noopener">Student Portal</a>
+          <a href="https://tms.anu.ac.ke/" target="_blank" rel="noopener">TMS</a>
           <a href="<?= h(main_setting('enaz_url')) ?>" target="_blank" rel="noopener">eNaz</a>
           <a href="<?= h(MAIN_SITE_URL) ?>/index.php" target="_blank" rel="noopener">Main Site</a>
         </div>

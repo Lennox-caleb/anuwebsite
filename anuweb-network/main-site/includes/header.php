@@ -99,6 +99,8 @@ $metaDescription = anu_seo_desc($pageDescription ?? null);
       <span class="divider">|</span>
       <a href="<?= h(setting('student_portal_url')) ?>" target="_blank" rel="noopener">Student Portal</a>
       <span class="divider">|</span>
+      <a href="https://tms.anu.ac.ke/" target="_blank" rel="noopener">TMS</a>
+      <span class="divider">|</span>
       <a href="<?= h(setting('url_anu_online')) ?>" target="_blank" rel="noopener">ANU Online</a>
       <span class="divider">|</span>
       <a href="<?= h(setting('repository_url')) ?>" target="_blank" rel="noopener" title="University Repository">Repository</a>
@@ -325,6 +327,7 @@ $metaDescription = anu_seo_desc($pageDescription ?? null);
         <div class="mobile-nav-quicklinks">
           <a href="<?= h(setting('enaz_url')) ?>" target="_blank" rel="noopener">eNaz</a>
           <a href="<?= h(setting('student_portal_url')) ?>" target="_blank" rel="noopener">Student Portal</a>
+          <a href="https://tms.anu.ac.ke/" target="_blank" rel="noopener">TMS</a>
           <a href="<?= h(setting('url_library')) ?>" target="_blank" rel="noopener">Library</a>
           <a href="mailto:<?= h(setting('email_marketing')) ?>">Email</a>
         </div>

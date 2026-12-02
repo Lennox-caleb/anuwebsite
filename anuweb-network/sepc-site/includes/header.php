@@ -36,6 +36,8 @@ $current = basename($_SERVER['PHP_SELF']);
       <a target="_blank" rel="noopener" href="<?= h(main_setting('enaz_url')) ?>">eNaz Portal</a>
       &nbsp;|&nbsp;
       <a target="_blank" rel="noopener" href="<?= h(main_setting('student_portal_url')) ?>">Student Portal</a>
+      &nbsp;|&nbsp;
+      <a href="https://tms.anu.ac.ke/" target="_blank" rel="noopener">TMS</a>
     </div>
   </div>
 </div>
