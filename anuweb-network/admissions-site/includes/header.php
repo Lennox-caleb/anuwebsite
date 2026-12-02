@@ -11,9 +11,9 @@ $current = basename($_SERVER['PHP_SELF']);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= isset($pageTitle) ? h($pageTitle) . ' | ' : '' ?>Admissions | Africa Nazarene University</title>
-<meta name="description" content="<?= isset($pageTitle) ? h($pageTitle) . ' | ' : '' ?>Admissions, Africa Nazarene University">
-<?= function_exists('anu_seo_tags') ? anu_seo_tags((isset($pageTitle) ? $pageTitle . ' | ' : '') . 'Africa Nazarene University', '', '') : '' ?>
+<?php $__seoP = isset($pageTitle) ? (string)$pageTitle : ''; $__seoU = 'Admissions'; $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU . ' | Africa Nazarene University'; if (mb_strlen($__seoT) > 62) $__seoT = ($__seoP !== '' ? $__seoP . ' | ' : '') . $__seoU; if (mb_strlen($__seoT) > 62) $__seoT = mb_substr($__seoT, 0, 59) . '…'; ?><title><?= h($__seoT) ?></title>
+<?php $__seoD = (isset($pageTitle) ? $pageTitle . ' — ' : '') . 'Admissions, Africa Nazarene University, Nairobi, Kenya. Requirements, how to apply and who to contact.'; if (mb_strlen($__seoD) > 158) $__seoD = mb_substr($__seoD, 0, 155) . '…'; ?><meta name="description" content="<?= h($__seoD) ?>">
+<?= function_exists('anu_seo_tags') ? anu_seo_tags((isset($pageTitle) ? $pageTitle . ' | ' : '') . 'Africa Nazarene University', $__seoD ?? '', '') : '' ?>
 <link href="<?= BASE_URL ?>/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
