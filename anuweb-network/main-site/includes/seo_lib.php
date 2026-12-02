@@ -38,29 +38,35 @@ function anu_seo_page_descriptions(): array
         'registrar-message.php'  => 'A message from the Registrar of Africa Nazarene University.',
         'who-we-are.php'         => 'Who we are: the story, identity and Christian heritage of Africa Nazarene University.',
         'events.php'             => 'Upcoming and past events at Africa Nazarene University.',
+        'chancellor.php'         => 'Message from the Chancellor of Africa Nazarene University.',
+        'admissions-how-to-apply.php' => 'How to apply to Africa Nazarene University: application steps, requirements and where to get help.',
+        'schools.php'            => 'The five schools of Africa Nazarene University: Business, Law, Science and Technology, Humanities and Social Sciences, and Religion and Christian Ministry.',
+        'vacancies.php'          => 'Current job vacancies and career opportunities at Africa Nazarene University.',
+        'news-events.php'        => 'News and upcoming events from Africa Nazarene University, all in one place.',
         'news.php'               => 'The latest news, announcements and stories from Africa Nazarene University.',
     ];
 }
 
 function anu_seo_desc(?string $given): string
 {
-    $d = trim((string)$given);
-    if ($d === '') {
-        $map  = anu_seo_page_descriptions();
-        $file = basename($_SERVER['PHP_SELF'] ?? '');
+    $map  = anu_seo_page_descriptions();
+    $file = basename($_SERVER['PHP_SELF'] ?? '');
+    $d = trim(preg_replace('/\s+/', ' ', strip_tags((string)$given)));
+    if ($d === '' || mb_strlen($d) < 70) {
         if ($file === 'programs.php') {
             $lv = preg_replace('/[^A-Za-z]/', '', (string)($_GET['level'] ?? ''));
-            $d = $lv !== '' ? "Browse $lv programmes at Africa Nazarene University, Nairobi, Kenya."
-                            : 'Browse undergraduate, masters, PhD, diploma and certificate programmes at Africa Nazarene University.';
-        } elseif (isset($map[$file])) {
-            $d = $map[$file];
+            $alt = $lv !== '' ? "Browse $lv programmes at Africa Nazarene University, Nairobi, Kenya."
+                              : 'Browse undergraduate, masters, PhD, diploma and certificate programmes at Africa Nazarene University.';
         } else {
-            $d = (string)setting('mission');
+            $alt = $map[$file] ?? '';
         }
+        if ($alt !== '' && ($d === '' || mb_strlen($alt) > mb_strlen($d))) $d = $alt;
+        if ($d === '') $d = trim((string)setting('mission'));
     }
-    $d = trim(preg_replace('/\s+/', ' ', strip_tags($d)));
-    if (mb_strlen($d) < 110 && mb_strlen($d) > 0 && stripos($d, 'Nazarene') === false) {
-        $d = rtrim($d, ". ") . ' — Africa Nazarene University, Nairobi, Kenya.';
+    // too short: add the university and place, then a closing line, until it is a useful length
+    foreach ([' — Africa Nazarene University, Nairobi, Kenya.' => 'Nazarene', ' Based in Nairobi, Kenya.' => 'Nairobi', ' Learn more on the official ANU website.' => 'official ANU'] as $add => $has) {
+        if (mb_strlen($d) >= 70) break;
+        if (stripos($d, $has) === false) $d = rtrim($d, '. ') . (strpos($add, '—') !== false ? '' : '.') . $add;
     }
     if (mb_strlen($d) > 158) {
         $cut = mb_substr($d, 0, 155);

@@ -103,6 +103,8 @@ if (!function_exists('anu_seo_tags')) {
             if (($_GET['who'] ?? '') === 'dean') $url .= '?who=dean';
             elseif ((int)($_GET['id'] ?? 0) > 0) $url .= '?id=' . (int)$_GET['id'];
         }
+        // anu_seo_default_image: unit pages without their own picture share the site logo
+        if ($image === '') { $__dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/'); $image = ($https ? 'https://' : 'http://') . $host . $__dir . '/assets/images/anu-logo.png'; }
         $e = fn($v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
         $out  = '<link rel="canonical" href="' . $e($url) . '">' . "\n";
         $out .= '<meta property="og:type" content="website"><meta property="og:site_name" content="Africa Nazarene University">' . "\n";
