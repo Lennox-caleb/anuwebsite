@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/seo_lib.php';
+anu_seo_h1_start();
 $current = basename($_SERVER['PHP_SELF']);
 
 // Canonical URL: rebuild the production URL regardless of the local
@@ -8,16 +10,16 @@ $__path = strtok($_SERVER['REQUEST_URI'], '?');
 if (BASE_URL !== '' && strpos($__path, BASE_URL) === 0) {
     $__path = substr($__path, strlen(BASE_URL));
 }
-$canonicalUrl = SITE_URL . $__path;
+$canonicalUrl = SITE_URL . $__path . anu_seo_canonical_query();
 $ogImage = SITE_URL . '/assets/images/anu-logo.png';
-$metaDescription = $pageDescription ?? setting('mission');
+$metaDescription = anu_seo_desc($pageDescription ?? null);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= isset($pageTitle) ? h($pageTitle) . ' | ' : '' ?><?= h(setting('site_name')) ?></title>
+<title><?= h(anu_seo_title($pageTitle ?? '')) ?></title>
 <meta name="description" content="<?= h($metaDescription) ?>">
 <link rel="canonical" href="<?= h($canonicalUrl) ?>">
 <meta name="theme-color" content="#FF0000">

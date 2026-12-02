@@ -53,6 +53,7 @@ input:focus{border-color:#cc0000;box-shadow:0 0 0 3px rgba(204,0,0,.1);backgroun
 </style>
 <link rel="stylesheet" href="/anuweb-network/main-site/assets/css/admin-theme.css?v=2">
 <script src="/anuweb-network/main-site/assets/js/admin-theme.js?v=2" defer></script>
+<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <div class="card">

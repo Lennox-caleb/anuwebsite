@@ -101,6 +101,7 @@ $current = basename($_SERVER['PHP_SELF']);
 </style>
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/admin-theme.css?v=2">
 <script src="<?= BASE_URL ?>/assets/js/admin-theme.js?v=2" defer></script>
+<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <div class="admin-shell">

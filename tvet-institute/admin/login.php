@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="<?= ADMIN_URL ?>/assets/css/admin.css">
 <link rel="stylesheet" href="/anuweb-network/main-site/assets/css/admin-theme.css?v=2">
 <script src="/anuweb-network/main-site/assets/js/admin-theme.js?v=2" defer></script>
+<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <div class="admin-login-wrap">
